@@ -104,16 +104,15 @@ donc en rien.
 
 ## 5. Protection des branches
 
-Le workflow expose un job agregateur, `Portes qualité`, qui echoue si
-l'une des portes cede. **C'est le seul controle a exiger** : ajouter ou
-renommer une porte ne casse alors aucune regle.
+Les portes sont enchainees : `Qualité — statique`, puis `Qualité — tests`
+(une porte ignoree compte comme verte). **Ce sont les deux controles a exiger.**
 
 **Settings → Rules → Rulesets → New branch ruleset**, cible `main` et
 `develop` :
 
 - Require a pull request before merging — 1 approbation, ou 0 si vous
   travaillez seul : la PR reste utile pour lire son propre diff ;
-- Require status checks to pass → `Portes qualité` ;
+- Require status checks to pass → `Qualité — statique` et `Qualité — tests` ;
 - Block force pushes.
 
 **Sur un compte gratuit, ces regles ne s'appliquent qu'aux depots
@@ -168,7 +167,7 @@ git switch develop && git commit --allow-empty -m "chore: eprouver la CI" && git
 1. **Onglet Actions** : les portes tournent. Une porte ignoree ecrit une
    ligne dans le resume du run, nommant l'outil manquant — c'est normal
    sur un projet neuf.
-2. **Resume du run** : `Portes qualité` est vert.
+2. **Resume du run** : `Qualité — statique` et `Qualité — tests` sont verts.
 3. **`Déploiement — staging`** : ignore si la variable manque, execute
    sinon. S'il echoue sur « Secrets manquants », la section env/trois-niveaux est
    incomplete.
@@ -186,7 +185,7 @@ git switch develop && git commit --allow-empty -m "chore: eprouver la CI" && git
 - [ ] `DEPLOIEMENT_PROD` et `DEPLOIEMENT_STAGING` posees a `oui` — ou laissees absentes sciemment
 - [ ] PR de forks : approbation requise
 - [ ] `GITHUB_TOKEN` en lecture seule
-- [ ] ruleset sur `main` et `develop`, controle requis `Portes qualité` (depot public ou offre payante)
+- [ ] ruleset sur `main` et `develop`, controles requis `Qualité — statique` et `Qualité — tests` (depot public ou offre payante)
 - [ ] Dependabot : alertes et mises a jour de securite
 - [ ] libelle `dependances` cree, si `dependabot.yml` en demande un
 - [ ] un push sur `develop` passe les portes

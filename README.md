@@ -89,9 +89,8 @@ Hors simulation : monde natal tyt, hangar-musée, Terre.
 
 ## Intégration continue et outillage
 
-- **Workflow `Qualité et déploiement`** (`.github/workflows/qualite.yml`, même forme que les autres dépôts de l'agence) : une porte = un job — *Cohérence du dépôt* (`composer validate`, lints Symfony),
-  *Front* (syntaxe, `npm audit`, Three.js conforme au lockfile, validation HTML, tests Node de la physique), *Audit des dépendances* (`composer audit`), *Style*, *Analyse statique* (PHPStan),
-  *Tests* (PHPUnit sur une base PostgreSQL, feuilles Tailwind compilées d'abord), *Migrations*, *L'image se construit et le site répond* — puis l'agrégateur **`Portes qualité`** (seul contrôle à exiger)
+- **Workflow `Qualité et déploiement`** (`.github/workflows/qualite.yml`, même forme que les autres dépôts de l'agence) : portes enchaînées — *Qualité — statique* (cohérence, lints Symfony, audit `composer audit`, style, PHPStan, Deptrac), puis *Qualité — tests* (migrations et schéma, feuilles Tailwind compilées, PHPUnit sur PostgreSQL) ; *Front* (syntaxe, `npm audit`, Three.js conforme au lockfile, validation HTML, tests Node de la physique) ;
+  *Image* (build du stage prod) et *Parcours d'interface* (Playwright `@smoke`) en aval, sur `main` ou quand l'image ou l'interface change ; contrôles requis : **`Qualité — statique`** et **`Qualité — tests`**,
   et les déploiements de pré-production et de production, gardés par `vars.DEPLOIEMENT_STAGING` / `vars.DEPLOIEMENT_PROD` (éteints par défaut).
 - **Workflow `Release`** : un tag `vX.Y.Z` crée la release à partir de la section du `CHANGELOG.md` (`outils/extraire-changelog.sh`).
 - **`outils/`** (versionné) : `ci-local.sh` (rejoue les portes en local, hook pre-push), `deployer.sh` (exécuté sur le serveur par la *forced command*), `installer-deploiement.sh`,
