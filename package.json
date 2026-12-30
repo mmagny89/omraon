@@ -12,6 +12,6 @@
     "vendor": "cp node_modules/three/build/three.module.js node_modules/three/build/three.core.js app/front/vendor/ && cp node_modules/three/LICENSE app/front/vendor/three.LICENSE"
   },
   "devDependencies": {
-    "three": "0.187.0"
+    "three": "0.188.0"
   }
 }
